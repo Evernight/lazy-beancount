@@ -37,10 +37,14 @@ fava_port = os.environ.get("FAVA_PORT", 5003)
 beancount_import_port = os.environ.get("BEANCOUNT_IMPORT_PORT", 8101)
 lazy_beancount_port = os.environ.get("LAZY_BEANCOUNT_PORT", 8777)
 
+fava_base = os.environ.get("FAVA_BASE", f"http://{hostname}:{fava_port}")
+beancount_import_base = os.environ.get("BEANCOUNT_IMPORT_BASE", f"http://{hostname}:{beancount_import_port}")
+lazy_beancount_base = os.environ.get("LAZY_BEANCOUNT_BASE", f"http://{hostname}:{lazy_beancount_port}")
+
 st.set_page_config(
     layout="wide",
     page_title="Lazy Beancount",
-    page_icon=f"http://{hostname}:{lazy_beancount_port}/app/static/favicon-32x32.png",
+    page_icon=f"{lazy_beancount_base}/app/static/favicon-32x32.png",
     menu_items=None,
     initial_sidebar_state="collapsed",
 )
@@ -66,9 +70,9 @@ def trigger_fava_reload():
 
 
 def fava_page():
-    st.iframe(f"http://{hostname}:{fava_port}", height=640)
+    st.iframe(fava_base, height=640)
     st.page_link(
-        f"http://{hostname}:{fava_port}",
+        fava_base,
         label="open in new tab",
         icon=":material/arrow_outward:",
     )
@@ -421,9 +425,9 @@ def import_page():
         orientation="horizontal",
     )
     if selected_import_page == "Review data":
-        st.iframe(f"http://{hostname}:{beancount_import_port}", height=540)
+        st.iframe(beancount_import_base, height=540)
         st.page_link(
-            f"http://{hostname}:{beancount_import_port}",
+            beancount_import_base,
             label="open in new tab",
             icon=":material/arrow_outward:",
         )
@@ -595,10 +599,10 @@ selected_page = option_menu(
 )
 with st.sidebar:
     st.page_link(
-        f"http://{hostname}:{fava_port}", label="Fava", icon=":material/arrow_outward:"
+        fava_base, label="Fava", icon=":material/arrow_outward:"
     )
     st.page_link(
-        f"http://{hostname}:{beancount_import_port}",
+        beancount_import_base,
         label="Beancount Import",
         icon=":material/arrow_outward:",
     )
